@@ -14,26 +14,41 @@ let subjects = [];
 // Function to determine grade
 function getGrade(marks) {
     if (marks >= 80) {
+        return 'A+';
+    } else if (marks >= 75) {
         return 'A';
+    } else if (marks >= 70) {
+        return 'A-';
+    } else if (marks >= 65) {
+        return 'B+';
     } else if (marks >= 60) {
         return 'B';
+    } else if (marks >= 55) {
+        return 'B-';
     } else if (marks >= 50) {
+        return 'C+';
+    } else if (marks >= 45) {
         return 'C';
     } else if (marks >= 40) {
         return 'D';
     } else {
-        return 'Fail';
+        return 'F';
     }
 }
 
 // Function to convert grade to GPA (4.0 scale)
 function getGPA(grade) {
     const gpaMap = {
-        'A': 4.0,
-        'B': 3.0,
-        'C': 2.0,
-        'D': 1.0,
-        'Fail': 0.0
+        'A+': 4.00,
+        'A': 3.75,
+        'A-': 3.50,
+        'B+': 3.25,
+        'B': 3.00,
+        'B-': 2.75,
+        'C+': 2.50,
+        'C': 2.25,
+        'D': 2.00,
+        'F': 0.00
     };
     return gpaMap[grade];
 }
@@ -41,11 +56,16 @@ function getGPA(grade) {
 // Function to get grade class for styling
 function getGradeClass(grade) {
     const classMap = {
+        'A+': 'grade-a-plus',
         'A': 'grade-a',
+        'A-': 'grade-a-minus',
+        'B+': 'grade-b-plus',
         'B': 'grade-b',
+        'B-': 'grade-b-minus',
+        'C+': 'grade-c-plus',
         'C': 'grade-c',
         'D': 'grade-d',
-        'Fail': 'grade-fail'
+        'F': 'grade-fail'
     };
     return classMap[grade];
 }
@@ -155,16 +175,26 @@ function updateCGPA() {
 
     // Determine overall grade based on CGPA
     let overallGrade = '';
-    if (cgpa >= 3.5) {
+    if (cgpa >= 3.75) {
+        overallGrade = 'Excellent (A+)';
+    } else if (cgpa >= 3.5) {
         overallGrade = 'Excellent (A)';
+    } else if (cgpa >= 3.25) {
+        overallGrade = 'Very Good (A-)';
     } else if (cgpa >= 3.0) {
+        overallGrade = 'Good (B+)';
+    } else if (cgpa >= 2.75) {
         overallGrade = 'Good (B)';
+    } else if (cgpa >= 2.5) {
+        overallGrade = 'Satisfactory (B-)';
+    } else if (cgpa >= 2.25) {
+        overallGrade = 'Satisfactory (C+)';
     } else if (cgpa >= 2.0) {
-        overallGrade = 'Average (C)';
+        overallGrade = 'Satisfactory (C)';
     } else if (cgpa >= 1.0) {
         overallGrade = 'Below Average (D)';
     } else {
-        overallGrade = 'Failing';
+        overallGrade = 'Failing (F)';
     }
 
     cgpaGrade.textContent = overallGrade;

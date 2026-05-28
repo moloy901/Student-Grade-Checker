@@ -168,6 +168,18 @@ button {
     color: #1565c0;
 }
 
+.grade-scale-table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+.grade-scale-table td {
+    padding: 8px;
+    font-size: 12px;
+    border: none;
+}
+
 .form-section {
     background-color: #f9f9f9;
     padding: 20px;
@@ -227,12 +239,32 @@ table tbody tr:hover {
     background-color: rgba(102, 126, 234, 0.1);
 }
 
+table tbody tr.grade-a-plus {
+    background-color: rgba(76, 175, 80, 0.2);
+}
+
 table tbody tr.grade-a {
-    background-color: rgba(76, 175, 80, 0.1);
+    background-color: rgba(76, 175, 80, 0.15);
+}
+
+table tbody tr.grade-a-minus {
+    background-color: rgba(139, 195, 74, 0.15);
+}
+
+table tbody tr.grade-b-plus {
+    background-color: rgba(139, 195, 74, 0.1);
 }
 
 table tbody tr.grade-b {
-    background-color: rgba(139, 195, 74, 0.1);
+    background-color: rgba(139, 195, 74, 0.08);
+}
+
+table tbody tr.grade-b-minus {
+    background-color: rgba(255, 193, 7, 0.1);
+}
+
+table tbody tr.grade-c-plus {
+    background-color: rgba(255, 193, 7, 0.08);
 }
 
 table tbody tr.grade-c {
@@ -244,7 +276,7 @@ table tbody tr.grade-d {
 }
 
 table tbody tr.grade-fail {
-    background-color: rgba(244, 67, 54, 0.1);
+    background-color: rgba(244, 67, 54, 0.15);
 }
 
 table .grade-cell {
