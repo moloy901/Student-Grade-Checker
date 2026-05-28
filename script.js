@@ -136,7 +136,7 @@ function updateTable() {
             <td>${subject.name}</td>
             <td>${subject.marks}</td>
             <td class="grade-cell">${subject.grade}</td>
-            <td>${subject.gpa.toFixed(1)}</td>
+            <td>${subject.gpa.toFixed(2)}</td>
             <td><button class="delete-btn" onclick="deleteSubject(${index})">Delete</button></td>
         `;
 
@@ -173,24 +173,24 @@ function updateCGPA() {
 
     cgpaDisplay.textContent = cgpa.toFixed(2);
 
-    // Determine overall grade based on CGPA
+    // Determine overall grade based on CGPA (matching actual grade point values)
     let overallGrade = '';
     if (cgpa >= 3.75) {
         overallGrade = 'Excellent (A+)';
-    } else if (cgpa >= 3.5) {
-        overallGrade = 'Excellent (A)';
+    } else if (cgpa >= 3.50) {
+        overallGrade = 'Excellent (A-)';
     } else if (cgpa >= 3.25) {
-        overallGrade = 'Very Good (A-)';
-    } else if (cgpa >= 3.0) {
-        overallGrade = 'Good (B+)';
-    } else if (cgpa >= 2.75) {
+        overallGrade = 'Very Good (B+)';
+    } else if (cgpa >= 3.00) {
         overallGrade = 'Good (B)';
-    } else if (cgpa >= 2.5) {
-        overallGrade = 'Satisfactory (B-)';
-    } else if (cgpa >= 2.25) {
+    } else if (cgpa >= 2.75) {
+        overallGrade = 'Good (B-)';
+    } else if (cgpa >= 2.50) {
         overallGrade = 'Satisfactory (C+)';
-    } else if (cgpa >= 2.0) {
+    } else if (cgpa >= 2.25) {
         overallGrade = 'Satisfactory (C)';
+    } else if (cgpa >= 2.00) {
+        overallGrade = 'Satisfactory (D)';
     } else if (cgpa >= 1.0) {
         overallGrade = 'Below Average (D)';
     } else {
